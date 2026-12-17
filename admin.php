@@ -1,7 +1,7 @@
 <?php
 require 'config.php';
 require 'functions.php';
-require_admin();   // sunucuda kontrol
+require_admin(); 
 
 $errors = [];
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -24,7 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($action === 'set_role') {
         $uid = (int)($_POST['user_id'] ?? 0);
         $role = ($_POST['role'] ?? '') === 'admin' ? 'admin' : 'member';
-        if ($uid !== (int)$_SESSION['user_id']) {   // kendi rolünü değiştiremez
+        if ($uid !== (int)$_SESSION['user_id']) {  
             $pdo->prepare('UPDATE users SET role = :r WHERE id = :id')->execute([':r' => $role, ':id' => $uid]);
             flash('Rol güncellendi.');
         }
