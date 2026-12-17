@@ -5,7 +5,7 @@ require_login();
 
 $id = (int)($_GET['id'] ?? 0);
 $editing = $id > 0;
-if ($editing) { require_admin(); }   // düzenleme sadece admin
+if ($editing) { require_admin(); }  
 
 $plans = $pdo->query('SELECT * FROM plans ORDER BY price')->fetchAll();
 $users = is_admin() ? $pdo->query('SELECT id, username FROM users ORDER BY username')->fetchAll() : [];
