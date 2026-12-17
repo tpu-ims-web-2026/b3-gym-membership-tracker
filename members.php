@@ -3,7 +3,6 @@ require 'config.php';
 require 'functions.php';
 require_login();
 
-// Silme: sadece admin, POST ile
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'delete') {
     require_admin();
     $id = (int)($_POST['id'] ?? 0);
@@ -19,7 +18,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'delet
     exit;
 }
 
-// Arama + filtre
 $q = trim($_GET['q'] ?? '');
 $status = $_GET['status'] ?? '';
 $sql = "SELECT m.id, m.start_date, m.end_date, m.photo, u.username, p.name AS plan,
