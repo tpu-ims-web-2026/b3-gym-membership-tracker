@@ -1,4 +1,3 @@
-// 1) Istemci tarafi form dogrulama (.js-validate formlari)
 document.querySelectorAll('form.js-validate').forEach(function (form) {
     form.addEventListener('submit', function (ev) {
         var errs = [];
@@ -24,7 +23,6 @@ document.querySelectorAll('form.js-validate').forEach(function (form) {
     });
 });
 
-// 2) DOM etkilesimi: tabloda aninda filtre
 var filter = document.getElementById('filter');
 if (filter) {
     filter.addEventListener('input', function () {
@@ -35,7 +33,6 @@ if (filter) {
     });
 }
 
-// 3) DOM etkilesimi: fotograf onizleme
 var photo = document.getElementById('photo');
 var preview = document.getElementById('preview');
 if (photo && preview) {
