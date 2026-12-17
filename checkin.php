@@ -7,11 +7,10 @@ $errors = [];
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $mid = (int)($_POST['membership_id'] ?? 0);
 
-    // İMZA ÖZELLİĞİ: süresi dolmuş üyelik için giriş açılamaz
     $sql = 'SELECT m.id, m.user_id, m.end_date, (m.end_date >= CURDATE()) AS active
             FROM memberships m WHERE m.id = :id';
     $params = [':id' => $mid];
-    if (!is_admin()) {                       // üye sadece kendi üyeliğine giriş açabilir
+    if (!is_admin()) {                  
         $sql .= ' AND m.user_id = :uid';
         $params[':uid'] = $_SESSION['user_id'];
     }
@@ -24,7 +23,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif (!$m['active']) {
         $errors[] = 'Bu üyeliğin süresi ' . $m['end_date'] . ' tarihinde dolmuş. Giriş reddedildi.';
     } else {
-        // aynı gün ikinci giriş de reddedilir
         $st = $pdo->prepare('SELECT id FROM checkins WHERE membership_id = :id AND DATE(checkin_time) = CURDATE()');
         $st->execute([':id' => $mid]);
         if ($st->fetch()) {
@@ -38,7 +36,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// seçim listesi
 if (is_admin()) {
     $st = $pdo->query('SELECT m.id, u.username, p.name AS plan, m.end_date FROM memberships m JOIN users u ON u.id=m.user_id JOIN plans p ON p.id=m.plan_id ORDER BY u.username');
 } else {
@@ -47,7 +44,6 @@ if (is_admin()) {
 }
 $options = $st->fetchAll();
 
-// son girişler
 if (is_admin()) {
     $st = $pdo->query('SELECT c.checkin_time, u.username FROM checkins c JOIN memberships m ON m.id=c.membership_id JOIN users u ON u.id=m.user_id ORDER BY c.checkin_time DESC LIMIT 10');
 } else {
